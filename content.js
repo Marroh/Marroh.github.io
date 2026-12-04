@@ -1,6 +1,28 @@
 // Edit this file to maintain the selected publication list. Source URLs are canonical public records.
 window.PUBLICATIONS = [
 {
+  "year": "2027",
+  "key": "trace",
+  "name": "TRACE",
+  "tag": "IN-CONTEXT SELF-GUIDANCE",
+  "title": "One More Step Makes a Difference: Trajectory Shaping via In-Context Self-Guidance for LLM Reinforcement Learning",
+  "authors": [
+    "Dongmin Li",
+    "Hao Ma",
+    "Weihao Zhang",
+    "Jinyuan Feng",
+    "Jingjing Huang",
+    "Zhiqiang Pu",
+    "Tenghai Qiu",
+    "Feimo Li",
+    "Xiwen Ma"
+  ],
+  "venue": "AAAI · 2027",
+  "paper": "https://openreview.net/forum?id=KRXYogUe9t",
+  "abstract": "When every attempt at a task fails, an agent gets little feedback about which actions to take. During reinforcement learning, TRACE lets the agent draft a possible action and use it as a hint before choosing what to execute. This extra step helps the agent learn navigation and tool use. At test time it chooses actions directly.",
+  "bib": "@inproceedings{li2027trace,\n  title={One More Step Makes a Difference: Trajectory Shaping via In-Context Self-Guidance for {LLM} Reinforcement Learning},\n  author={Dongmin Li and Hao Ma and Weihao Zhang and Jinyuan Feng and Jingjing Huang and Zhiqiang Pu and Tenghai Qiu and Feimo Li and Xiwen Ma},\n  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},\n  year={2027},\n  url={https://openreview.net/forum?id=KRXYogUe9t}\n}"
+},
+{
   "year": "2026",
   "key": "coordination",
   "name": "Coordination Connectivity",
