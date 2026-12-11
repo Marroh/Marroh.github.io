@@ -1,5 +1,19 @@
 const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.querySelector('#papers').innerHTML=window.PUBLICATIONS.map(p=>`<article class="publication" data-key="${p.key}" data-year="${p.year}"><a class="paper-figure" href="assets/figures/${p.key}.webp"><img src="assets/figures/${p.key}.webp" loading="lazy" alt="View the figure from ${escapeHTML(p.title)}"></a><div><h3><a href="${p.paper}">${escapeHTML(p.title)}</a></h3><p class="authors">${p.authors.map(a=>a==='Hao Ma'?'<strong>Hao Ma</strong>':escapeHTML(a)).join(', ')}</p>${p.contribution ? `<p class="authors">${escapeHTML(p.contribution)}</p>` : ''}<p class="venue">${p.venue}</p><div class="paper-links"><a href="${p.paper}">Paper ↗</a>${p.project ? `<a href="${p.project}">Project ↗</a>` : ''}${p.code?`<a href="${p.code}">Code ↗</a>`:''}<details><summary aria-label="Abstract: ${escapeHTML(p.title)}">Abstract +</summary><div class="detail">${escapeHTML(p.abstract)}</div></details><details><summary aria-label="BibTeX: ${escapeHTML(p.title)}">BibTeX</summary><div class="detail bibbox"><button class="copy" data-key="${p.key}">Copy citation</button><pre>${escapeHTML(p.bib)}</pre></div></details></div></div></article>`).join('');
+const equalContributors = {
+  trace: ['Dongmin Li', 'Hao Ma'],
+  cory: ['Hao Ma', 'Tianyi Hu'],
+  taceleven: ['Siyao Zhao', 'Hao Ma'],
+  vgepf: ['Hao Ma', 'Shijie Wang']
+};
+
+function publicationAuthors(paper) {
+  return paper.authors.map(author => {
+    const name = author === 'Hao Ma' ? '<strong>Hao Ma</strong>' : escapeHTML(author);
+    return equalContributors[paper.key]?.includes(author) ? name + '<sup>*</sup>' : name;
+  }).join(', ');
+}
+
+document.querySelector('#papers').innerHTML=window.PUBLICATIONS.map(p=>`<article class="publication" data-key="${p.key}" data-year="${p.year}"><a class="paper-figure" href="assets/figures/${p.key}.webp"><img src="assets/figures/${p.key}.webp" loading="lazy" alt="View the figure from ${escapeHTML(p.title)}"></a><div><h3><a href="${p.paper}">${escapeHTML(p.title)}</a></h3><p class="authors">${publicationAuthors(p)}</p>${equalContributors[p.key] ? '<p class="authors">* Equal contribution</p>' : ''}${p.key === 'taceleven' ? '<p class="authors">Project Leader: Hao Ma</p>' : p.contribution ? `<p class="authors">${escapeHTML(p.contribution)}</p>` : ''}<p class="venue">${p.venue}</p><div class="paper-links"><a href="${p.paper}">Paper ↗</a>${p.project ? `<a href="${p.project}">Project ↗</a>` : ''}${p.code?`<a href="${p.code}">Code ↗</a>`:''}<details><summary aria-label="Abstract: ${escapeHTML(p.title)}">Abstract +</summary><div class="detail">${escapeHTML(p.abstract)}</div></details><details><summary aria-label="BibTeX: ${escapeHTML(p.title)}">BibTeX</summary><div class="detail bibbox"><button class="copy" data-key="${p.key}">Copy citation</button><pre>${escapeHTML(p.bib)}</pre></div></details></div></div></article>`).join('');
 const topics = {
   trace: ['lm'],
   coordination: ['multi'], amat: ['multi'], refiner: ['lm'],
